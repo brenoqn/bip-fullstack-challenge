@@ -1,0 +1,35 @@
+<section class="card">
+  <h2>Transferir</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+    <label class="field">
+      <span>ID de origem</span>
+      <input type="number" min="1" formControlName="fromId" />
+      @if (isFieldInvalid(fromId) && (fromId.hasError('required') || fromId.hasError('min'))) {
+        <small class="field-error">Informe um ID válido.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>ID de destino</span>
+      <input type="number" min="1" formControlName="toId" />
+      @if (isFieldInvalid(toId) && (toId.hasError('required') || toId.hasError('min'))) {
+        <small class="field-error">Informe um ID válido.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Valor</span>
+      <input type="number" step="0.01" min="0" formControlName="amount" />
+      @if (isFieldInvalid(amount) && (amount.hasError('required') || amount.hasError('min'))) {
+        <small class="field-error">Informe um valor maior que zero.</small>
+      }
+    </label>
+
+    <button type="submit" class="btn btn-primary" [disabled]="isSubmitting || form.invalid">Transferir</button>
+  </form>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+</section>

@@ -1,0 +1,43 @@
+<section class="card">
+  <div class="header">
+    <h2>Benefícios</h2>
+    <button type="button" class="btn btn-secondary" (click)="load()" [disabled]="isLoading">Recarregar</button>
+  </div>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  @if (isLoading) {
+    <p>Carregando...</p>
+  } @else {
+    @if (beneficios.length === 0) {
+      <p>Nenhum benefício cadastrado.</p>
+    } @else {
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nome</th>
+            <th>Valor</th>
+            <th>Ativo</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (b of beneficios; track b.id) {
+            <tr>
+              <td>{{ b.id }}</td>
+              <td>{{ b.nome }}</td>
+              <td>{{ b.valor | currency: 'BRL' }}</td>
+              <td>{{ b.ativo ? 'Sim' : 'Não' }}</td>
+              <td class="actions">
+                <button type="button" class="btn btn-danger" (click)="delete(b.id)">Excluir</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+</section>

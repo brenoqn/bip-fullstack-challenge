@@ -1,43 +1,195 @@
-# 🏗️ Desafio Fullstack Integrado
-🚨 Instrução Importante (LEIA ANTES DE COMEÇAR)
-❌ NÃO faça fork deste repositório.
+# 💳 Benefício Transfer API
 
-Este repositório é fornecido como modelo/base. Para realizar o desafio, você deve:
-✅ Opção correta (obrigatória)
-  Clique em “Use this template” (se este repositório estiver marcado como Template)
-OU
-  Clone este repositório e crie um NOVO repositório público em sua conta GitHub.
-📌 O resultado deve ser um repositório próprio, independente deste.
+Implementação de um **sistema fullstack para gestão e transferência de benefícios**, desenvolvido como solução para o desafio **Fullstack Integrado**.
 
-## 🎯 Objetivo
-Criar solução completa em camadas (DB, EJB, Backend, Frontend), corrigindo bug em EJB e entregando aplicação funcional.
+O projeto demonstra arquitetura em camadas com:
 
-## 📦 Estrutura
-- db/: scripts schema e seed
-- ejb-module/: serviço EJB com bug a ser corrigido
-- backend-module/: backend Spring Boot
-- frontend/: app Angular
-- docs/: instruções e critérios
-- .github/workflows/: CI
+- persistência relacional
+- regras de negócio isoladas
+- API REST
+- frontend Angular
+- controle de concorrência
 
-## ✅ Tarefas do candidato
-1. Executar db/schema.sql e db/seed.sql
-2. Corrigir bug no BeneficioEjbService
-3. Implementar backend CRUD + integração com EJB
-4. Desenvolver frontend Angular consumindo backend
-5. Implementar testes
-6. Documentar (Swagger, README)
-7. Submeter via fork + PR
+# 🧠 Arquitetura
+Frontend (Angular)
+↓
+Backend (Spring Boot REST API)
+↓
+EJB Module (Business Rules)
+↓
+Database (H2)
 
-## 🐞 Bug no EJB
-- Transferência não verifica saldo, não usa locking, pode gerar inconsistência
-- Espera-se correção com validações, rollback, locking/optimistic locking
+# 📦 Estrutura do Projeto
+```bash
+bip-fullstack-challenge
 
-## 📊 Critérios de avaliação
-- Arquitetura em camadas (20%)
-- Correção EJB (20%)
-- CRUD + Transferência (15%)
-- Qualidade de código (10%)
-- Testes (15%)
-- Documentação (10%)
-- Frontend (10%)
+db/
+schema.sql
+seed.sql
+
+ejb-module/
+regras de negócio
+controle de concorrência
+
+backend-module/
+API REST
+CRUD de benefícios
+endpoint de transferência
+
+frontend/
+interface Angular
+
+docs/
+documentação do desafio
+```
+
+# 🚀 Tecnologias
+
+## Backend
+
+- Java 17
+- Spring Boot
+- Spring Data JPA
+- Jakarta EJB
+- H2 Database
+- Maven
+- Swagger / OpenAPI
+
+## Frontend
+
+- Angular
+- TypeScript
+- HttpClient
+- Bootstrap
+
+# ⚙️ Como executar
+
+## 1️⃣ Clonar projeto
+
+```bash
+git clone https://github.com/brenoqn/bip-fullstack-challenge
+cd bip-fullstack-challenge
+```
+
+## 2️⃣ Rodar backend
+```bash
+./mvnw spring-boot:run -pl backend-module
+```
+
+API disponível em:
+```bash
+http://localhost:8080
+```
+Swagger:
+```bash
+http://localhost:8080/swagger-ui/index.html
+```
+Console H2:
+```bash
+http://localhost:8080/h2-console
+```
+
+Configuração H2:
+```bash
+JDBC URL: jdbc:h2:mem:bip
+User: sa
+Password:
+```
+
+## 3️⃣ Rodar frontend
+```bash
+cd frontend
+npm install
+npm start
+```
+Aplicação:
+```bash
+http://localhost:4200
+```
+
+# 🧪 Testes
+
+Rodar testes automatizados:
+```bash
+./mvnw test
+```
+
+Cobertura inclui:
+ - CRUD de benefícios
+ - transferência válida
+ - saldo insuficiente
+ - validação de regras de negócio
+
+# 📡 API
+Criar benefício
+```bash
+POST /api/v1/beneficios
+```
+Exemplo:
+```bash
+{
+  "nome": "Benefício A",
+  "descricao": "Benefício teste",
+  "valor": 1000,
+  "ativo": true
+}
+```
+Listar benefícios
+```bash
+GET /api/v1/beneficios
+```
+Buscar benefício por ID
+```bash
+GET /api/v1/beneficios/{id}
+``` 
+Atualizar benefício
+```bash
+PUT /api/v1/beneficios/{id}
+```
+Remover benefício
+```bash
+DELETE /api/v1/beneficios/{id}
+```
+Transferir valor
+```bash
+POST /api/v1/beneficios/transfer
+```
+Exemplo:
+```bash
+{
+  "fromId": 1,
+  "toId": 2,
+  "amount": 100
+}
+```
+
+❌ Exemplo de erro
+```bash
+{
+  "status": 422,
+  "error": "Saldo insuficiente"
+}
+```
+
+# 🔐 Regras de negócio
+
+ A transferência de benefícios possui proteção contra inconsistência:
+  - validação de saldo
+  - validação de parâmetros
+  - pessimistic locking
+  - optimistic locking (@Version)
+  - transações atômicas
+
+ Isso evita problemas como:
+  - lost updates
+  - saldo negativo
+  - race conditions
+  - inconsistência de dados
+
+📊 Destaques da implementação
+ - arquitetura em camadas
+ - isolamento das regras de negócio no EJB
+ - API REST documentada com Swagger
+ - testes automatizados
+ - controle de concorrência
+ - frontend integrado com a API
